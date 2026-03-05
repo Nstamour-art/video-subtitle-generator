@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "video-subtitle-generator"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "faster-whisper",
+    "click",
+]
+
+[project.scripts]
+vsg = "video_subtitle_generator.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/video_subtitle_generator"]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[tool.ruff]
+src = ["src"]
+line-length = 100
